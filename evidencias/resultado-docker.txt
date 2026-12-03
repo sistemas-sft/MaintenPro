@@ -1,0 +1,6 @@
+Verificacion local del 3 de diciembre de 2026 (Docker 29.9.2)
+docker build -t maintenpro-backend:local backend  ->  correcto
+Contenedor conectado a una base MySQL 8.0.46 temporal, JPA_DDL_AUTO=validate
+Comprobaciones HTTP contra el contenedor: 28 de 28 satisfactorias
+Usuario del proceso dentro del contenedor: maintenpro (sin privilegios de root)
+mvnw.cmd spring-boot:run contra la misma base: 28 de 28 satisfactorias

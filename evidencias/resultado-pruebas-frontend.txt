@@ -1,0 +1,5 @@
+ RUN  v4.1.12 C:/Proyectos/MaintenPro/frontend
+ Test Files  4 passed (4)
+      Tests  8 passed (8)
+   Start at  16:17:36
+   Duration  2.12s (transform 604ms, setup 1.56s, import 826ms, tests 776ms, environment 4.04s)

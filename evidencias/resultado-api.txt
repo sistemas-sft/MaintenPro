@@ -1,0 +1,30 @@
+PAGINA: {'number': 0, 'size': 2, 'totalElements': 3, 'totalPages': 2, 'first': True, 'last': False, 'numberOfElements': 2, 'empty': False} items 2
+OK   registro (201 nuevo / 409 ya existe): esperado 201, obtenido 409
+OK   registro duplicado: esperado 409, obtenido 409
+OK   registro invalido: esperado 400, obtenido 400
+OK   login correcto: esperado 200, obtenido 200
+OK   login clave incorrecta: esperado 401, obtenido 401
+OK   sin token: esperado 401, obtenido 401
+OK   token invalido: esperado 401, obtenido 401
+OK   admin con rol USER: esperado 403, obtenido 403
+OK   listado paginado: esperado 200, obtenido 200
+OK   crear: esperado 201, obtenido 201
+OK   consultar por id: esperado 200, obtenido 200
+OK   acentos preservados: esperado ok, obtenido 200
+OK   actualizar: esperado 200, obtenido 200
+OK   crear invalido: esperado 400, obtenido 400
+OK   fecha invalida: esperado 400, obtenido 400
+OK   id inexistente: esperado 404, obtenido 404
+OK   id no numerico: esperado 400, obtenido 400
+OK   tamano fuera de rango: esperado 400, obtenido 400
+OK   direccion invalida: esperado 400, obtenido 400
+OK   eliminar: esperado 204, obtenido 204
+OK   eliminar inexistente: esperado 404, obtenido 404
+OK   ruta inexistente: esperado 404, obtenido 404
+OK   metodo no permitido: esperado 405, obtenido 405
+OK   tipo de contenido no soportado: esperado 415, obtenido 415
+OK   CORS preflight origen permitido: esperado 200, obtenido 200
+OK   CORS preflight origen no permitido: esperado 403, obtenido 403
+OK   swagger ui: esperado 200, obtenido 200
+OK   api docs: esperado 200, obtenido 200
+TOTAL 28 comprobaciones, 0 fallidas

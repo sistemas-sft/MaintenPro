@@ -1,0 +1,10 @@
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0 -- in controller.HttpErrorsIntegrationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0 -- in controller.MantenimientoControllerTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 -- in controller.MantenimientoValidationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- in GestionMantenimientoApplicationTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0 -- in security.SecurityIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 -- in service.AuthServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0 -- in service.MantenimientoServiceTest
+[INFO] Tests run: 35, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-03T16:17:32-05:00

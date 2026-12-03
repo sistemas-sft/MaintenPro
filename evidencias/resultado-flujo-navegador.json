@@ -1,0 +1,187 @@
+{
+  "checks": [
+    {
+      "name": "Sin sesión, /mantenimientos redirige a /login",
+      "ok": true
+    },
+    {
+      "name": "Credenciales incorrectas muestran mensaje y liberan el botón",
+      "ok": true
+    },
+    {
+      "name": "Login correcto redirige al panel",
+      "ok": true
+    },
+    {
+      "name": "JWT guardado en sessionStorage",
+      "ok": true
+    },
+    {
+      "name": "Listado muestra 5 registros de la primera página",
+      "ok": true
+    },
+    {
+      "name": "Total de registros es 12",
+      "ok": true
+    },
+    {
+      "name": "Botón Siguiente carga la página 2 de 3",
+      "ok": true
+    },
+    {
+      "name": "Botón Anterior regresa a la página 1",
+      "ok": true
+    },
+    {
+      "name": "Selector de tamaño muestra 10 registros",
+      "ok": true
+    },
+    {
+      "name": "Formulario inválido deshabilita Registrar",
+      "ok": true
+    },
+    {
+      "name": "Registro creado, confirmado y visible en la lista",
+      "ok": true
+    },
+    {
+      "name": "Edición guardada y reflejada en la lista",
+      "ok": true
+    },
+    {
+      "name": "Eliminación pide confirmación",
+      "ok": true
+    },
+    {
+      "name": "Registro eliminado y lista actualizada",
+      "ok": true
+    },
+    {
+      "name": "Error de conexión muestra un mensaje",
+      "ok": true
+    },
+    {
+      "name": "Vista móvil sin desbordamiento horizontal de la página",
+      "ok": true
+    },
+    {
+      "name": "Cerrar sesión vuelve al login y borra el token",
+      "ok": true
+    },
+    {
+      "name": "Tras cerrar sesión no se accede a /inicio",
+      "ok": true
+    },
+    {
+      "name": "Token mal formado redirige al login",
+      "ok": true
+    },
+    {
+      "name": "Token con firma falsa: el backend responde 401 y se vuelve al login",
+      "ok": true
+    },
+    {
+      "name": "Swagger UI muestra las operaciones",
+      "ok": true
+    },
+    {
+      "name": "Swagger ejecuta un endpoint protegido con el token (200)",
+      "ok": true
+    }
+  ],
+  "traffic": [
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/auth/login",
+      "auth": false,
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/auth/login",
+      "auth": false,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/mantenimientos?page=0&size=5&sortBy=id&direction=desc",
+      "auth": true,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/mantenimientos?page=1&size=5&sortBy=id&direction=desc",
+      "auth": true,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/mantenimientos?page=0&size=5&sortBy=id&direction=desc",
+      "auth": true,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/mantenimientos?page=0&size=10&sortBy=id&direction=desc",
+      "auth": true,
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/mantenimientos",
+      "auth": true,
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/mantenimientos?page=0&size=10&sortBy=id&direction=desc",
+      "auth": true,
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "url": "http://localhost:8080/api/mantenimientos/14",
+      "auth": true,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/mantenimientos?page=0&size=10&sortBy=id&direction=desc",
+      "auth": true,
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "url": "http://localhost:8080/api/mantenimientos/14",
+      "auth": true,
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/mantenimientos?page=0&size=10&sortBy=id&direction=desc",
+      "auth": true,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/mantenimientos?page=0&size=10&sortBy=id&direction=desc",
+      "auth": true,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/mantenimientos?page=0&size=5&sortBy=id&direction=desc",
+      "auth": true,
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/mantenimientos?page=0&size=5&sortBy=id&direction=desc",
+      "auth": true,
+      "status": 200
+    }
+  ],
+  "dialogs": [
+    "¿Deseas eliminar el mantenimiento del equipo Compresor industrial C-01?"
+  ]
+}

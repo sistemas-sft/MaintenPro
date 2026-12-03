@@ -1,0 +1,366 @@
+
+<div class="maintenance-page">
+
+  <!-- BANNER PRINCIPAL -->
+  <section class="welcome">
+    <div>
+      <span class="eyebrow">CENTRO DE OPERACIONES</span>
+      <h2>Controla tus mantenimientos</h2>
+      <p>
+        Registra equipos, administra tareas y consulta el estado
+        de cada mantenimiento.
+      </p>
+    </div>
+
+    <div class="welcome-icon">⚙</div>
+  </section>
+
+  <!-- TARJETAS DE MÉTRICAS -->
+  <section class="metrics">
+
+    <article class="metric-card">
+      <div class="metric-icon blue">▦</div>
+      <div>
+        <span>Total de mantenimientos</span>
+        <strong>{{ totalRegistros }}</strong>
+        <small>Registros en el sistema</small>
+      </div>
+    </article>
+
+    <article class="metric-card">
+      <div class="metric-icon orange">◷</div>
+      <div>
+        <span>Pendientes</span>
+        <strong>{{ pendientes }}</strong>
+        <small>En la página actual</small>
+      </div>
+    </article>
+
+    <article class="metric-card">
+      <div class="metric-icon green">✓</div>
+      <div>
+        <span>Completados</span>
+        <strong>{{ completados }}</strong>
+        <small>En la página actual</small>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- FORMULARIO -->
+  <section class="workspace" id="mantenimientos">
+
+    <div class="section-heading">
+      <div>
+        <h2>
+          {{ modoEdicion ? 'Editar mantenimiento' : 'Registrar mantenimiento' }}
+        </h2>
+        <p>Completa los datos del equipo y de la intervención.</p>
+      </div>
+
+      <span class="form-tag">
+        {{ modoEdicion ? 'EDICIÓN' : 'NUEVO REGISTRO' }}
+      </span>
+    </div>
+
+    <form
+      #formMantenimiento="ngForm"
+      (ngSubmit)="guardarMantenimiento()">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="equipo">Nombre del equipo *</label>
+
+          <input
+            id="equipo"
+            name="equipo"
+            [(ngModel)]="formulario.equipo"
+            required
+            minlength="2"
+            maxlength="100"
+            #equipo="ngModel"
+            placeholder="Ej. Compresor industrial" />
+
+          <small
+            class="validation"
+            *ngIf="equipo.invalid && equipo.touched">
+            Ingresa el nombre del equipo (mínimo 2 caracteres).
+          </small>
+        </div>
+
+        <div class="field">
+          <label for="tipo">Tipo de mantenimiento *</label>
+
+          <select
+            id="tipo"
+            name="tipoMantenimiento"
+            [(ngModel)]="formulario.tipoMantenimiento"
+            required>
+            <option value="Preventivo">Preventivo</option>
+            <option value="Correctivo">Correctivo</option>
+            <option value="Predictivo">Predictivo</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fecha">Fecha *</label>
+
+          <input
+            id="fecha"
+            type="date"
+            name="fecha"
+            [(ngModel)]="formulario.fecha"
+            required />
+        </div>
+
+        <div class="field">
+          <label for="responsable">Responsable *</label>
+
+          <input
+            id="responsable"
+            name="responsable"
+            [(ngModel)]="formulario.responsable"
+            required
+            minlength="3"
+            maxlength="100"
+            #responsable="ngModel"
+            placeholder="Nombre del responsable" />
+
+          <small
+            class="validation"
+            *ngIf="responsable.invalid && responsable.touched">
+            Ingresa el responsable (mínimo 3 caracteres).
+          </small>
+        </div>
+
+        <div class="field">
+          <label for="estado">Estado *</label>
+
+          <select
+            id="estado"
+            name="estado"
+            [(ngModel)]="formulario.estado"
+            required>
+            <option value="Pendiente">Pendiente</option>
+            <option value="En proceso">En proceso</option>
+            <option value="Completado">Completado</option>
+          </select>
+        </div>
+
+        <div class="field full-width">
+          <label for="descripcion">Descripción *</label>
+
+          <textarea
+            id="descripcion"
+            name="descripcion"
+            [(ngModel)]="formulario.descripcion"
+            required
+            minlength="5"
+            maxlength="1000"
+            rows="3"
+            #descripcion="ngModel"
+            placeholder="Describe el trabajo que se debe realizar..."></textarea>
+
+          <small
+            class="validation"
+            *ngIf="descripcion.invalid && descripcion.touched">
+            Describe el trabajo (mínimo 5 caracteres).
+          </small>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button
+          class="btn-secondary"
+          type="button"
+          (click)="cancelarEdicion()">
+          Limpiar
+        </button>
+
+        <button
+          class="btn-primary"
+          type="submit"
+          [disabled]="formMantenimiento.invalid || guardando">
+          {{ guardando ? 'Guardando...' : (modoEdicion ? 'Guardar cambios' : '+ Registrar mantenimiento') }}
+        </button>
+      </div>
+
+    </form>
+
+    <div class="alert success" *ngIf="mensaje">
+      {{ mensaje }}
+    </div>
+
+    <div class="alert error" *ngIf="error">
+      {{ error }}
+    </div>
+
+  </section>
+
+  <!-- LISTADO -->
+  <section class="table-section">
+
+    <div class="section-heading">
+      <div>
+        <h2>Listado de mantenimientos</h2>
+        <p>Consulta y administra los registros almacenados.</p>
+      </div>
+
+      <button
+        class="btn-outline"
+        type="button"
+        (click)="listarMantenimientos()">
+        ↻ Actualizar
+      </button>
+    </div>
+
+    <div *ngIf="cargando" class="empty-state">
+      Cargando mantenimientos...
+    </div>
+
+    <div *ngIf="!cargando && errorListado" class="alert error" role="alert">
+      {{ errorListado }}
+    </div>
+
+    <div class="table-wrapper" *ngIf="!cargando && !errorListado">
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Equipo</th>
+            <th>Tipo</th>
+            <th>Fecha</th>
+            <th>Responsable</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let m of mantenimientos">
+
+            <td class="id-cell">#{{ m.id }}</td>
+
+            <td>
+              <strong>{{ m.equipo }}</strong>
+              <small class="description">{{ m.descripcion }}</small>
+            </td>
+
+            <td>{{ m.tipoMantenimiento }}</td>
+            <td>{{ m.fecha }}</td>
+            <td>{{ m.responsable }}</td>
+
+            <td>
+              <span
+                class="status"
+                [ngClass]="{
+                  'status-pending': m.estado === 'Pendiente',
+                  'status-progress': m.estado === 'En proceso',
+                  'status-done': m.estado === 'Completado'
+                }">
+                {{ m.estado }}
+              </span>
+            </td>
+
+            <td>
+              <div class="actions">
+
+                <button
+                  class="action-edit"
+                  type="button"
+                  (click)="editarMantenimiento(m)">
+                  Editar
+                </button>
+
+                <button
+                  class="action-delete"
+                  type="button"
+                  (click)="eliminarMantenimiento(m)">
+                  Eliminar
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="mantenimientos.length === 0">
+            <td colspan="7" class="empty-state">
+              No hay mantenimientos registrados todavía.
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+
+    </div>
+
+    <!-- CONTROLES DE PAGINACIÓN -->
+    <div class="pagination-container" *ngIf="!cargando && !errorListado && totalRegistros > 0">
+
+      <div class="pagination-info">
+        <span>
+          Mostrando
+          <strong>{{ primerRegistro }}</strong>
+          a
+          <strong>{{ ultimoRegistro }}</strong>
+          de
+          <strong>{{ totalRegistros }}</strong>
+          registros
+        </span>
+      </div>
+
+      <div class="pagination-controls">
+
+        <div class="page-size">
+          <label for="pageSize">Mostrar:</label>
+
+          <select
+            id="pageSize"
+            [(ngModel)]="tamanioPagina"
+            [ngModelOptions]="{ standalone: true }"
+            (ngModelChange)="cambiarTamanioPagina()">
+
+            <option *ngFor="let cantidad of tamaniosPagina"
+                    [ngValue]="cantidad">
+              {{ cantidad }}
+            </option>
+
+          </select>
+        </div>
+
+        <div class="page-navigation">
+
+          <button
+            type="button"
+            class="page-button"
+            [disabled]="paginaActual === 0"
+            (click)="cambiarPagina(paginaActual - 1)">
+            Anterior
+          </button>
+
+          <span class="page-current">
+            Página {{ paginaActual + 1 }} de {{ totalPaginas }}
+          </span>
+
+          <button
+            type="button"
+            class="page-button"
+            [disabled]="paginaActual >= totalPaginas - 1"
+            (click)="cambiarPagina(paginaActual + 1)">
+            Siguiente
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

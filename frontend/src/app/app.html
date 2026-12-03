@@ -1,0 +1,94 @@
+
+@if (esLogin()) {
+
+  <router-outlet></router-outlet>
+
+} @else {
+
+  <div class="app-shell">
+
+    <aside class="sidebar">
+
+      <div class="brand">
+        <div class="brand-icon">M</div>
+        <div>
+          <strong>MaintenPro</strong>
+          <span>Gestión técnica</span>
+        </div>
+      </div>
+
+      <p class="menu-label">MENÚ PRINCIPAL</p>
+
+      <nav>
+        <a
+          class="nav-item"
+          routerLink="/inicio"
+          routerLinkActive="active"
+        >
+          <span>▦</span>
+          Panel principal
+        </a>
+
+        <a
+          class="nav-item"
+          routerLink="/mantenimientos"
+          routerLinkActive="active"
+        >
+          <span>⚙</span>
+          Mantenimientos
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-dot"></div>
+        <div>
+          <strong>Estado del sistema</strong>
+          <small>Gestión de mantenimiento</small>
+        </div>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+
+        <div>
+          <span class="breadcrumb">MaintenPro / Gestión</span>
+          <h1>Sistema de gestión de mantenimiento</h1>
+        </div>
+
+        <div class="user-profile">
+
+          <div class="avatar">{{ iniciales }}</div>
+
+          <div class="user-info">
+            <strong>{{ correo || 'Usuario' }}</strong>
+            <small>Sesión activa</small>
+          </div>
+
+          <button
+            type="button"
+            class="btn-logout"
+            (click)="cerrarSesion()"
+          >
+            Cerrar sesión
+          </button>
+
+        </div>
+
+      </header>
+
+      <section class="page-content">
+        <router-outlet></router-outlet>
+      </section>
+
+      <footer class="footer">
+        Sistema de Gestión de Mantenimiento · Proyecto académico
+      </footer>
+
+    </main>
+
+  </div>
+
+}

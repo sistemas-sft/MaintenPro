@@ -31,7 +31,7 @@ def pack(zip_name: str, sources: list[str]) -> None:
 
 
 DEST.mkdir(exist_ok=True)
-pack("EF_BE_GRUPO_03.zip", ["backend", "scripts/crear-usuario-demo.ps1", "render.yaml", ".env.example"])
+pack("EF_BE_GRUPO_03.zip", ["backend", "scripts/crear-usuario-demo.ps1", "scripts/crear-demo-local.ps1", "render.yaml", ".env.example"])
 pack("EF_FE_GRUPO_03.zip", ["frontend"])
 shutil.copy2(ROOT / "output" / "pdf" / "EF_GRUPO_03.pdf", DEST / "EF_GRUPO_03.pdf")
 for document in ["T3_BD_GRUPO_03.sql", "README.md", "MANUAL_PROFESOR.md", "AUDITORIA_PROYECTO.md",

@@ -193,3 +193,11 @@ La aplicación **todavía no está desplegada**. La preparación y los pasos est
 ## Documentos
 
 [MANUAL_PROFESOR.md](MANUAL_PROFESOR.md) · [AUDITORIA_PROYECTO.md](AUDITORIA_PROYECTO.md) · [DESPLIEGUE.md](DESPLIEGUE.md) · [GUIA_SUSTENTACION.md](GUIA_SUSTENTACION.md) · [RECOMENDACION_GIT.md](RECOMENDACION_GIT.md)
+
+## Cuenta de demostración en un solo paso
+
+Compila, enciende el backend si hace falta, crea la cuenta si no existe y lo apaga. Pide las contraseñas sin mostrarlas.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\crear-demo-local.ps1
+```

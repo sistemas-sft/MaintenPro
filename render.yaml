@@ -1,0 +1,25 @@
+# Plantilla (Blueprint) para Render. Revise el plan y sus condiciones antes de crear el servicio.
+services:
+  - type: web
+    name: maintenpro-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: APP_JWT_SECRET
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: APP_JWT_EXPIRATION
+        value: "86400000"
+      - key: JPA_DDL_AUTO
+        value: validate
+      - key: SWAGGER_ENABLED
+        value: "true"

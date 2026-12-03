@@ -90,7 +90,7 @@ Las secciones 1 a 6 describen el estado **antes** de esta revisión.
 | 9. Códigos de respuesta en Swagger | Documentados; prueba nueva |
 | 10. Nivel de registro del filtro JWT | `DEBUG` y `WARN` |
 | 11. Repositorio Git | Repositorio público en GitHub (`sistemas-sft/MaintenPro`); el historial empieza el 3 de diciembre. Ver `RECOMENDACION_GIT.md` |
-| 12. Despliegue | **Pendiente**: preparado, no publicado; ver `DESPLIEGUE.md` |
+| 12. Despliegue | **Parcial**: frontend en https://mainten-pro.vercel.app; backend y base de datos pendientes |
 | 13. SQL y acentos | Corregido; 12 registros y restricciones `CHECK` |
 | 14. Cuenta de demostración | Script `scripts/crear-usuario-demo.ps1`; el SQL no contiene contraseña ni hash |
 | 15. Informe PDF | Regenerado con 18 capturas reales |
@@ -108,7 +108,7 @@ Las secciones 1 a 6 describen el estado **antes** de esta revisión.
 ### Sin verificar
 
 - La base MySQL habitual del equipo (puerto 3306) y la cuenta de demostración que pueda existir en ella.
-- Comportamiento en Vercel, Netlify, Render o Aiven.
+- Backend en Render, base en Aiven y alternativa Netlify. En Vercel solo se comprobó la carga del frontend (`/`, `/config.js` y `/mantenimientos` responden 200).
 - Navegadores distintos de Edge.
 
 Si la base local ya tiene las tablas, el script no las altera ni añade las restricciones `CHECK`.

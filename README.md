@@ -174,7 +174,7 @@ Las pruebas del backend usan H2 en memoria y no tocan MySQL.
 
 ## 11. Despliegue
 
-La aplicación **todavía no está desplegada**. La preparación y los pasos están en [DESPLIEGUE.md](DESPLIEGUE.md).
+El **frontend** está publicado en https://mainten-pro.vercel.app (Vercel, plan Hobby). El **backend y la base de datos no están desplegados**, por lo que el inicio de sesión en la página publicada no funciona para el público. Repositorio: https://github.com/sistemas-sft/MaintenPro. Pasos pendientes en [DESPLIEGUE.md](DESPLIEGUE.md).
 
 ## 12. Solución de problemas
 

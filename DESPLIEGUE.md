@@ -1,6 +1,8 @@
 # Despliegue de MaintenPro
 
-**Estado real: no desplegado.** No se ha creado ningún servicio ni existe una URL pública. Este documento y los archivos de configuración dejan el despliegue preparado para hacerlo manualmente.
+**Estado real al 3 de diciembre de 2026: despliegue parcial.** El **frontend** está publicado en https://mainten-pro.vercel.app (Vercel, plan Hobby). El **backend y la base de datos no están desplegados**, por lo que el inicio de sesión en la página publicada no funciona para el público.
+
+El proyecto de Vercel es `mainten-pro`, conectado a la rama `main` del repositorio público. `API_URL` apunta provisionalmente a `http://localhost:8080/api`; debe cambiarse por la dirección del backend y volver a desplegar.
 
 ## 1. Alternativas evaluadas
 

@@ -1,6 +1,6 @@
 # Manual del profesor – MaintenPro (Grupo 03)
 
-Estado: ejecución **local**. No existe despliegue público.
+Estado: la evaluación completa se hace en **local**. El **frontend** está publicado en https://mainten-pro.vercel.app (Vercel, plan Hobby). El **backend y la base de datos no están desplegados**, por lo que el inicio de sesión en la página publicada no funciona para el público.
 
 ## A. Puesta en marcha (resumen)
 

@@ -228,7 +228,7 @@ add("""<h2>9. Conclusiones</h2><ol>
 <li>Las pruebas en ejecución real revelaron defectos que las pruebas previas no detectaban, como la interfaz detenida tras un error y códigos HTTP incorrectos; probar el flujo completo es indispensable.</li>
 <li>Externalizar credenciales, URL y orígenes CORS en la configuración evita exponer secretos y prepara la aplicación para el despliegue.</li>
 <li>Desde lo académico, el proyecto integra contenidos de servicios web, seguridad, persistencia y aplicaciones distribuidas en una solución relacionada con la modernización de procesos del ODS 9.</li>
-<li>Quedan como trabajo pendiente o futuro el despliegue público, la publicación del repositorio en un remoto, el formulario de registro, estadísticas globales y la relación entre usuarios y mantenimientos.</li></ol>
+<li>Quedan como trabajo pendiente o futuro el despliegue público, el formulario de registro, estadísticas globales y la relación entre usuarios y mantenimientos.</li></ol>
 
 <h2>10. Referencias</h2><div class="refs">
 <p>Angular. (s. f.). <em>What is Angular?</em> Google. https://angular.dev/overview</p>

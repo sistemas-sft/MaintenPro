@@ -2,7 +2,7 @@
 
 ## Estado
 
-El 3 de diciembre de 2026 no existía un repositorio. Ese día, durante la revisión final, se creó uno **local** en la rama `main`, con commits agrupados por área. El historial empieza ahí: no refleja el desarrollo anterior. **No hay remoto ni se publicó nada.**
+El 3 de diciembre de 2026 no existía un repositorio. Ese día, durante la revisión final, se creó uno **local** en la rama `main`, con commits agrupados por área. El historial empieza ahí: no refleja el desarrollo anterior. El remoto es un repositorio **privado** en GitHub: `sistemas-sft/MaintenPro`.
 
 Si el proyecto tiene un repositorio anterior en GitHub u otra ubicación, conviene clonar ese y copiar encima los cambios, para conservar su historial.
 
@@ -10,19 +10,13 @@ Si el proyecto tiene un repositorio anterior en GitHub u otra ubicación, convie
 git log --oneline --graph
 ```
 
-## Publicar en un remoto
-
-Cree en su cuenta un repositorio vacío (privado, salvo que el curso pida lo contrario) y reemplace la URL:
+## Subir cambios
 
 ```powershell
-git remote add origin https://github.com/SU_USUARIO/SU_REPOSITORIO.git
+git push
 ```
 
-```powershell
-git push -u origin main
-```
-
-Los commits llevan el nombre y correo configurados en Git.
+Para que el docente revise un repositorio privado, agréguelo como colaborador en GitHub o entregue capturas del historial. Los commits llevan el nombre y correo configurados en Git.
 
 ## Evidencias colaborativas
 

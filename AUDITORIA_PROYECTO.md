@@ -89,7 +89,7 @@ Las secciones 1 a 6 describen el estado **antes** de esta revisión.
 | Formulario vacío con errores tras guardar (detectado en capturas) | Corregido |
 | 9. Códigos de respuesta en Swagger | Documentados; prueba nueva |
 | 10. Nivel de registro del filtro JWT | `DEBUG` y `WARN` |
-| 11. Repositorio Git | Repositorio local creado; **pendiente** publicarlo en un remoto. Ver `RECOMENDACION_GIT.md` |
+| 11. Repositorio Git | Repositorio privado en GitHub (`sistemas-sft/MaintenPro`); el historial empieza el 3 de diciembre. Ver `RECOMENDACION_GIT.md` |
 | 12. Despliegue | **Pendiente**: preparado, no publicado; ver `DESPLIEGUE.md` |
 | 13. SQL y acentos | Corregido; 12 registros y restricciones `CHECK` |
 | 14. Cuenta de demostración | Script `scripts/crear-usuario-demo.ps1`; el SQL no contiene contraseña ni hash |

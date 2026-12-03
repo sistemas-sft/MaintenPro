@@ -1,0 +1,28 @@
+# Artefactos de compilación y dependencias
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+tmp/
+output/
+
+# Paquetes de entrega y respaldos locales
+ENTREGA_FINAL/
+respaldo_previo_*/
+
+# Variables y secretos locales
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+
+# Archivos temporales del sistema y del IDE
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+*.iml
+.claude/
+informe/EF_GRUPO_03.html

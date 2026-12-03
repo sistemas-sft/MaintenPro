@@ -22,7 +22,7 @@ git remote add origin https://github.com/SU_USUARIO/SU_REPOSITORIO.git
 git push -u origin main
 ```
 
-Los commits llevan el nombre y correo configurados en Git y una línea `Co-Authored-By` del asistente de IA utilizado.
+Los commits llevan el nombre y correo configurados en Git.
 
 ## Evidencias colaborativas
 

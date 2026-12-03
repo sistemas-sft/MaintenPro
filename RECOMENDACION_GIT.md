@@ -2,7 +2,7 @@
 
 ## Estado
 
-El 3 de diciembre de 2026 no existía un repositorio. Ese día, durante la revisión final, se creó uno **local** en la rama `main`, con commits agrupados por área. El historial empieza ahí: no refleja el desarrollo anterior. El remoto es un repositorio **privado** en GitHub: `sistemas-sft/MaintenPro`.
+El 3 de diciembre de 2026 no existía un repositorio. Ese día, durante la revisión final, se creó uno **local** en la rama `main`, con commits agrupados por área. El historial empieza ahí: no refleja el desarrollo anterior. El remoto es un repositorio **público** en GitHub: https://github.com/sistemas-sft/MaintenPro
 
 Si el proyecto tiene un repositorio anterior en GitHub u otra ubicación, conviene clonar ese y copiar encima los cambios, para conservar su historial.
 
@@ -16,7 +16,7 @@ git log --oneline --graph
 git push
 ```
 
-Para que el docente revise un repositorio privado, agréguelo como colaborador en GitHub o entregue capturas del historial. Los commits llevan el nombre y correo configurados en Git.
+Al ser público, el docente puede revisar el historial sin invitación. No suba contraseñas ni archivos `.env`. Los commits llevan el nombre y correo configurados en Git.
 
 ## Evidencias colaborativas
 

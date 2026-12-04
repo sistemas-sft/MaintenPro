@@ -172,6 +172,7 @@ add("""<h2>6. Desarrollo realizado</h2>
     ["Posible doble envío del formulario", "Estado «Guardando...» y botón deshabilitado"],
     ["La cabecera mostraba siempre «Administrador»", "Muestra el correo de la sesión"],
     ["Swagger sin códigos de respuesta", "Anotaciones de respuesta por operación"],
+    ["El acceso parecía trabado mientras el servidor gratuito arrancaba", "Aviso en pantalla cuando la respuesta tarda más de 5 segundos"],
     ["Editar obligaba a desplazarse hasta el formulario", "Ventanas flotantes para editar y confirmar la eliminación, y aviso emergente"]]))
 
 add("""<h2>7. Despliegue</h2>

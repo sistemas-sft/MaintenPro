@@ -144,6 +144,12 @@
   background: #fff0f1;
 }
 
+.info {
+  color: #2755bc;
+  background: #edf3ff;
+  line-height: 1.5;
+}
+
 .login-footer {
   margin-top: 32px;
   padding-top: 22px;

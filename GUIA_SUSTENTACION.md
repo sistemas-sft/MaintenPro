@@ -66,7 +66,7 @@ Elimine solo el registro que usted creó.
 
 ### Si algo falla (plan B)
 
-- **No carga o tarda:** espere un minuto y recargue; es el plan gratuito.
+- **No carga o tarda:** es el plan gratuito. Si la pantalla de acceso avisa que el servidor está iniciando, espere hasta 2 minutos sin cerrarla.
 - **No hay Internet:** use las diapositivas 8 y 9 y las capturas del informe, o ejecute en local (README, secciones 2 a 5). Ensáyelo antes.
 - **La sesión expiró:** vuelva a iniciar sesión.
 - **La base no responde:** revise antes en Aiven que el servicio diga `Running`; la prueba de la plataforma tiene duración limitada.

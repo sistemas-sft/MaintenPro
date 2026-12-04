@@ -98,7 +98,7 @@ Las secciones 1 a 6 describen el estado **antes** de esta revisión.
 ### Verificaciones finales
 
 - Backend: 35 pruebas, 0 fallos, 0 errores.
-- Frontend: 10 pruebas satisfactorias; build de producción correcto.
+- Frontend: 11 pruebas satisfactorias; build de producción correcto.
 - `mvnw.cmd spring-boot:run` con MySQL temporal: 28 de 28 comprobaciones.
 - Imagen Docker del backend construida y ejecutada con `JPA_DDL_AUTO=validate`: 28 de 28 comprobaciones.
 - API con MySQL 8.0.46 temporal: 28 de 28 comprobaciones.

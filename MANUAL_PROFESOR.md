@@ -58,7 +58,7 @@ Se espera el prefijo `$2a$` (BCrypt) y longitud 60.
 
 ## E. Pruebas automatizadas
 
-`.\mvnw.cmd test` en `backend` (35 pruebas) y `npm.cmd test -- --watch=false` en `frontend` (10 pruebas). Resultados obtenidos el 3 de diciembre de 2026: todas satisfactorias.
+`.\mvnw.cmd test` en `backend` (35 pruebas) y `npm.cmd test -- --watch=false` en `frontend` (11 pruebas). Resultados obtenidos el 3 de diciembre de 2026: todas satisfactorias.
 
 ## F. Evidencias
 

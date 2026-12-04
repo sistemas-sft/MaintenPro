@@ -1,5 +1,5 @@
 
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -16,13 +16,16 @@ import { AuthService } from '../../core/services/auth.service';
   templateUrl: './login.html',
   styleUrl: './login.css'
 })
-export class Login {
+export class Login implements OnDestroy {
 
   email = '';
   password = '';
 
   loading = false;
   errorMessage = '';
+  /** Se activa si la respuesta tarda (el plan gratuito suspende el servidor). */
+  servidorIniciando = false;
+  private temporizador?: ReturnType<typeof setTimeout>;
 
   constructor(
     private authService: AuthService,
@@ -50,16 +53,22 @@ export class Login {
 
     this.loading = true;
     this.errorMessage = '';
+    this.temporizador = setTimeout(() => {
+      this.servidorIniciando = true;
+      this.cdr.markForCheck();
+    }, 5000);
 
     this.authService.login({
       email: this.email,
       password: this.password
     }).subscribe({
       next: () => {
+        this.finalizarEspera();
         this.loading = false;
         this.router.navigate(['/inicio']);
       },
       error: (error) => {
+        this.finalizarEspera();
         this.loading = false;
 
         if (error.status === 0) {
@@ -74,5 +83,14 @@ export class Login {
         this.cdr.markForCheck();
       }
     });
+  }
+
+  ngOnDestroy(): void {
+    this.finalizarEspera();
+  }
+
+  private finalizarEspera(): void {
+    clearTimeout(this.temporizador);
+    this.servidorIniciando = false;
   }
 }

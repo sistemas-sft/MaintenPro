@@ -1,0 +1,70 @@
+* {
+  box-sizing: border-box;
+}
+
+dialog {
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100vh - 32px);
+  padding: 24px;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: #142b4b;
+  box-shadow: 0 24px 60px rgb(15 30 60 / 30%);
+}
+
+dialog[open] {
+  animation: aparecer 0.18s ease-out;
+}
+
+dialog::backdrop {
+  background: rgb(13 27 51 / 55%);
+  backdrop-filter: blur(3px);
+}
+
+header {
+  margin-bottom: 20px;
+  padding-right: 40px;
+}
+
+h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+
+p {
+  margin: 0;
+  color: #6f819c;
+  font-size: 12px;
+}
+
+.cerrar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: #f1f4fa;
+  color: #56657d;
+  cursor: pointer;
+}
+
+.cerrar:hover:not(:disabled) {
+  background: #e4eaf5;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] {
+    animation: none;
+  }
+}

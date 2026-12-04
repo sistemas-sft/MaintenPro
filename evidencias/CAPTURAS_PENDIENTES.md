@@ -2,8 +2,8 @@
 
 Tomar durante una ejecución real. No incluir contraseñas ni tokens.
 
-- [ ] Cuadro de confirmación nativo al eliminar (no se captura en modo automatizado).
-- [ ] Terminal con `mvnw.cmd test` (35 pruebas) y `npm.cmd test` (8 pruebas).
+- [x] Ventana de confirmación al eliminar (`13-ventana-eliminacion.png`).
+- [ ] Terminal con `mvnw.cmd test` (35 pruebas) y `npm.cmd test` (10 pruebas).
 - [ ] MySQL Workbench: tabla `mantenimientos` y consulta con prefijo y longitud del hash BCrypt.
 - [x] Login del frontend publicado (`19-frontend-publicado.png`).
 - [x] Con backend desplegado: panel, listado, registro, edición, paginación y Swagger (`20` a `25`).

@@ -108,7 +108,7 @@ El backend almacena solo el hash BCrypt y asigna el rol `USER`.
 
 - Inicio y cierre de sesión con JWT; rutas protegidas.
 - Panel principal.
-- Registro, consulta, edición y eliminación (con confirmación) de mantenimientos.
+- Registro, consulta, edición y eliminación de mantenimientos; edición y confirmación en ventanas flotantes.
 - Validaciones en formulario y servidor; mensajes de éxito y error.
 - Paginación con 5, 10, 20 o 50 registros por página.
 - Registro de usuarios mediante la API.

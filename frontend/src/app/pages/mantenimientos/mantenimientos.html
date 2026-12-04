@@ -47,153 +47,27 @@
 
   </section>
 
-  <!-- FORMULARIO -->
+  <!-- REGISTRO -->
   <section class="workspace" id="mantenimientos">
 
     <div class="section-heading">
       <div>
-        <h2>
-          {{ modoEdicion ? 'Editar mantenimiento' : 'Registrar mantenimiento' }}
-        </h2>
+        <h2>Registrar mantenimiento</h2>
         <p>Completa los datos del equipo y de la intervención.</p>
       </div>
-
-      <span class="form-tag">
-        {{ modoEdicion ? 'EDICIÓN' : 'NUEVO REGISTRO' }}
-      </span>
+      <span class="form-tag">NUEVO REGISTRO</span>
     </div>
 
-    <form
-      #formMantenimiento="ngForm"
-      (ngSubmit)="guardarMantenimiento()">
+    <app-formulario-mantenimiento
+      #formNuevo
+      [modelo]="formulario"
+      textoEnvio="+ Registrar mantenimiento"
+      textoSecundario="Limpiar"
+      [guardando]="guardando"
+      (enviar)="registrarMantenimiento()"
+      (secundario)="limpiarFormulario()" />
 
-      <div class="form-grid">
-
-        <div class="field">
-          <label for="equipo">Nombre del equipo *</label>
-
-          <input
-            id="equipo"
-            name="equipo"
-            [(ngModel)]="formulario.equipo"
-            required
-            minlength="2"
-            maxlength="100"
-            #equipo="ngModel"
-            placeholder="Ej. Compresor industrial" />
-
-          <small
-            class="validation"
-            *ngIf="equipo.invalid && equipo.touched">
-            Ingresa el nombre del equipo (mínimo 2 caracteres).
-          </small>
-        </div>
-
-        <div class="field">
-          <label for="tipo">Tipo de mantenimiento *</label>
-
-          <select
-            id="tipo"
-            name="tipoMantenimiento"
-            [(ngModel)]="formulario.tipoMantenimiento"
-            required>
-            <option value="Preventivo">Preventivo</option>
-            <option value="Correctivo">Correctivo</option>
-            <option value="Predictivo">Predictivo</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="fecha">Fecha *</label>
-
-          <input
-            id="fecha"
-            type="date"
-            name="fecha"
-            [(ngModel)]="formulario.fecha"
-            required />
-        </div>
-
-        <div class="field">
-          <label for="responsable">Responsable *</label>
-
-          <input
-            id="responsable"
-            name="responsable"
-            [(ngModel)]="formulario.responsable"
-            required
-            minlength="3"
-            maxlength="100"
-            #responsable="ngModel"
-            placeholder="Nombre del responsable" />
-
-          <small
-            class="validation"
-            *ngIf="responsable.invalid && responsable.touched">
-            Ingresa el responsable (mínimo 3 caracteres).
-          </small>
-        </div>
-
-        <div class="field">
-          <label for="estado">Estado *</label>
-
-          <select
-            id="estado"
-            name="estado"
-            [(ngModel)]="formulario.estado"
-            required>
-            <option value="Pendiente">Pendiente</option>
-            <option value="En proceso">En proceso</option>
-            <option value="Completado">Completado</option>
-          </select>
-        </div>
-
-        <div class="field full-width">
-          <label for="descripcion">Descripción *</label>
-
-          <textarea
-            id="descripcion"
-            name="descripcion"
-            [(ngModel)]="formulario.descripcion"
-            required
-            minlength="5"
-            maxlength="1000"
-            rows="3"
-            #descripcion="ngModel"
-            placeholder="Describe el trabajo que se debe realizar..."></textarea>
-
-          <small
-            class="validation"
-            *ngIf="descripcion.invalid && descripcion.touched">
-            Describe el trabajo (mínimo 5 caracteres).
-          </small>
-        </div>
-
-      </div>
-
-      <div class="form-actions">
-        <button
-          class="btn-secondary"
-          type="button"
-          (click)="cancelarEdicion()">
-          Limpiar
-        </button>
-
-        <button
-          class="btn-primary"
-          type="submit"
-          [disabled]="formMantenimiento.invalid || guardando">
-          {{ guardando ? 'Guardando...' : (modoEdicion ? 'Guardar cambios' : '+ Registrar mantenimiento') }}
-        </button>
-      </div>
-
-    </form>
-
-    <div class="alert success" *ngIf="mensaje">
-      {{ mensaje }}
-    </div>
-
-    <div class="alert error" *ngIf="error">
+    <div class="alert error" *ngIf="error" role="alert">
       {{ error }}
     </div>
 
@@ -272,15 +146,17 @@
                 <button
                   class="action-edit"
                   type="button"
+                  [attr.aria-label]="'Editar ' + m.equipo"
                   (click)="editarMantenimiento(m)">
-                  Editar
+                  ✎ Editar
                 </button>
 
                 <button
                   class="action-delete"
                   type="button"
+                  [attr.aria-label]="'Eliminar ' + m.equipo"
                   (click)="eliminarMantenimiento(m)">
-                  Eliminar
+                  ✕ Eliminar
                 </button>
 
               </div>
@@ -362,5 +238,58 @@
     </div>
 
   </section>
+
+  <!-- VENTANA FLOTANTE: EDICIÓN -->
+  <app-ventana-modal
+    *ngIf="edicion"
+    titulo="Editar mantenimiento"
+    [subtitulo]="'Registro #' + edicion.id + ' · modifica los datos y guarda los cambios.'"
+    [bloqueada]="guardandoEdicion"
+    (cerrar)="cancelarEdicion()">
+
+    <app-formulario-mantenimiento
+      prefijo="editar-"
+      [modelo]="edicion"
+      textoEnvio="Guardar cambios"
+      [guardando]="guardandoEdicion"
+      (enviar)="guardarEdicion()"
+      (secundario)="cancelarEdicion()" />
+
+    <div class="alert error" *ngIf="errorEdicion" role="alert">{{ errorEdicion }}</div>
+
+  </app-ventana-modal>
+
+  <!-- VENTANA FLOTANTE: ELIMINACIÓN -->
+  <app-ventana-modal
+    *ngIf="porEliminar"
+    titulo="Eliminar mantenimiento"
+    subtitulo="Esta acción no se puede deshacer."
+    [bloqueada]="eliminando"
+    (cerrar)="cancelarEliminacion()">
+
+    <p class="confirm-text">
+      ¿Deseas eliminar el mantenimiento <strong>#{{ porEliminar.id }}</strong> del equipo
+      <strong>{{ porEliminar.equipo }}</strong>?
+    </p>
+
+    <div class="alert error" *ngIf="errorEliminacion" role="alert">{{ errorEliminacion }}</div>
+
+    <div class="confirm-actions">
+      <button class="btn-secondary" type="button" [disabled]="eliminando" (click)="cancelarEliminacion()">
+        Cancelar
+      </button>
+      <button class="btn-danger" type="button" [disabled]="eliminando" (click)="confirmarEliminacion()">
+        {{ eliminando ? 'Eliminando...' : 'Sí, eliminar' }}
+      </button>
+    </div>
+
+  </app-ventana-modal>
+
+  <!-- AVISO FLOTANTE -->
+  <div class="toast" *ngIf="mensaje" role="status">
+    <span class="toast-icon">✓</span>
+    <span>{{ mensaje }}</span>
+    <button type="button" aria-label="Cerrar aviso" (click)="cerrarAviso()">✕</button>
+  </div>
 
 </div>

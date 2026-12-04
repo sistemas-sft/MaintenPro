@@ -171,7 +171,8 @@ add("""<h2>6. Desarrollo realizado</h2>
     ["Un token expirado permitía abrir vistas protegidas", "El guard valida formato y expiración"],
     ["Posible doble envío del formulario", "Estado «Guardando...» y botón deshabilitado"],
     ["La cabecera mostraba siempre «Administrador»", "Muestra el correo de la sesión"],
-    ["Swagger sin códigos de respuesta", "Anotaciones de respuesta por operación"]]))
+    ["Swagger sin códigos de respuesta", "Anotaciones de respuesta por operación"],
+    ["Editar obligaba a desplazarse hasta el formulario", "Ventanas flotantes para editar y confirmar la eliminación, y aviso emergente"]]))
 
 add("""<h2>7. Despliegue</h2>
 <h3>7.1 Estado real del despliegue</h3>
@@ -201,10 +202,11 @@ add('<h2 class="break">8. Evidencias de desarrollo</h2>'
     + fig("08-validaciones-formulario", "Validaciones del formulario.")
     + fig("09-registro-formulario", "Formulario completado para un nuevo registro.")
     + fig("10-registro-confirmado", "Confirmación del registro; el total pasa a 13.")
-    + "<h3>8.4 Edición</h3>" + fig("11-edicion-formulario", "Formulario en modo edición.")
+    + "<h3>8.4 Edición</h3>" + fig("11-edicion-ventana", "Edición en una ventana flotante.")
     + fig("12-edicion-confirmada", "Actualización confirmada y visible en el listado.")
-    + "<h3>8.5 Eliminación</h3><p>Antes de eliminar, el navegador solicita confirmación. El texto mostrado durante la ejecución fue: <em>«"
-    + flow["dialogs"][0] + "»</em>.</p>" + fig("13-eliminacion-confirmada", "Mensaje posterior a la eliminación.")
+    + "<h3>8.5 Eliminación</h3><p>Antes de eliminar se abre una ventana de confirmación. El texto mostrado durante la ejecución fue: <em>«"
+    + flow["dialogs"][0] + "»</em>.</p>" + fig("13-ventana-eliminacion", "Ventana de confirmación.")
+    + fig("13-eliminacion-confirmada", "Mensaje posterior a la eliminación.")
     + "<h3>8.6 Paginación</h3>" + fig("05-paginacion-pagina-1", "Página 1 de 3, cinco registros.")
     + fig("06-paginacion-pagina-2", "Página 2 de 3.") + fig("07-paginacion-10-por-pagina", "Diez registros por página.", "mid")
     + "<h3>8.7 Consumo de servicios</h3><p>Peticiones a la API registradas por el navegador durante el flujo (muestra de la ejecución real):</p>"
@@ -213,6 +215,7 @@ add('<h2 class="break">8. Evidencias de desarrollo</h2>'
     + f"<p>Comprobaciones HTTP directas contra la API con MySQL: {api_ok} de {len(api_lines)} satisfactorias.</p>" + console("resultado-api.txt")
     + fig("14-error-de-conexion", "Mensaje ante la pérdida de conexión (peticiones bloqueadas en el navegador).")
     + fig("15-vista-movil", "Vista en una pantalla de 390 píxeles de ancho.", "phone")
+    + fig("15b-movil-edicion", "Ventana de edición en pantalla móvil.", "phone")
     + "<h3>8.8 Swagger</h3>" + fig("16-swagger-operaciones", "Operaciones documentadas en Swagger UI.", "mid")
     + fig("17-swagger-authorize", "Ventana Authorize para el token Bearer.", "mid")
     + fig("18-swagger-respuesta-protegida", "Respuesta 200 de un endpoint protegido (se ocultó el comando que contenía el token).", "crop")
@@ -220,7 +223,7 @@ add('<h2 class="break">8. Evidencias de desarrollo</h2>'
     + "<p><strong>Backend</strong> (<code>mvnw.cmd test</code>):</p>" + console("resultado-pruebas-backend.txt")
     + "<p><strong>Frontend</strong> (<code>npm.cmd test -- --watch=false</code>):</p>" + console("resultado-pruebas-frontend.txt")
     + f"<p>Flujo automatizado en navegador: {checks_ok} de {len(flow['checks'])} comprobaciones satisfactorias. Los builds de producción de ambos proyectos finalizaron correctamente.</p>"
-    + "<h3>8.10 Sistema desplegado</h3><p>Capturas del sistema publicado (Vercel, Render y Aiven), tomadas el 3 de diciembre de 2026 en un navegador.</p>"
+    + "<h3>8.10 Sistema desplegado</h3><p>Capturas del sistema publicado (Vercel, Render y Aiven), tomadas el 3 de diciembre de 2026 en un navegador, con la versión anterior a las ventanas flotantes.</p>"
     + fig("19-frontend-publicado", "Pantalla de acceso publicada en https://mainten-pro.vercel.app.")
     + fig("20-nube-panel", "Panel principal con la sesión de demostración.")
     + fig("21-nube-mantenimientos", "Módulo de mantenimientos con datos de la base en la nube.")

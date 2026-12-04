@@ -45,7 +45,23 @@
       "ok": true
     },
     {
+      "name": "El aviso flotante se oculta solo",
+      "ok": true
+    },
+    {
+      "name": "Editar abre una ventana flotante sin desplazar la página",
+      "ok": true
+    },
+    {
+      "name": "La tecla Escape cierra la ventana sin guardar",
+      "ok": true
+    },
+    {
       "name": "Edición guardada y reflejada en la lista",
+      "ok": true
+    },
+    {
+      "name": "Cancelar la eliminación conserva el registro",
       "ok": true
     },
     {
@@ -62,6 +78,10 @@
     },
     {
       "name": "Vista móvil sin desbordamiento horizontal de la página",
+      "ok": true
+    },
+    {
+      "name": "La ventana de edición cabe en pantalla móvil",
       "ok": true
     },
     {
@@ -140,7 +160,7 @@
     },
     {
       "method": "PUT",
-      "url": "http://localhost:8080/api/mantenimientos/14",
+      "url": "http://localhost:8080/api/mantenimientos/17",
       "auth": true,
       "status": 200
     },
@@ -152,7 +172,7 @@
     },
     {
       "method": "DELETE",
-      "url": "http://localhost:8080/api/mantenimientos/14",
+      "url": "http://localhost:8080/api/mantenimientos/17",
       "auth": true,
       "status": 204
     },
@@ -182,6 +202,6 @@
     }
   ],
   "dialogs": [
-    "¿Deseas eliminar el mantenimiento del equipo Compresor industrial C-01?"
+    "¿Deseas eliminar el mantenimiento #17 del equipo Compresor industrial C-01?"
   ]
 }

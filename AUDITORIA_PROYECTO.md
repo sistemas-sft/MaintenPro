@@ -93,16 +93,16 @@ Las secciones 1 a 6 describen el estado **antes** de esta revisión.
 | 12. Despliegue | Desplegado: frontend en https://mainten-pro.vercel.app, backend en https://maintenpro-backend.onrender.com y MySQL en Aiven. Verificados acceso, listado, registro, edición, paginación y Swagger; eliminación en la nube sin verificar |
 | 13. SQL y acentos | Corregido; 12 registros y restricciones `CHECK` |
 | 14. Cuenta de demostración | Script `scripts/crear-usuario-demo.ps1`; el SQL no contiene contraseña ni hash |
-| 15. Informe PDF | Regenerado con 18 capturas reales |
+| 15. Informe PDF | Regenerado con capturas reales |
 
 ### Verificaciones finales
 
 - Backend: 35 pruebas, 0 fallos, 0 errores.
-- Frontend: 8 pruebas satisfactorias; build de producción correcto.
+- Frontend: 10 pruebas satisfactorias; build de producción correcto.
 - `mvnw.cmd spring-boot:run` con MySQL temporal: 28 de 28 comprobaciones.
 - Imagen Docker del backend construida y ejecutada con `JPA_DDL_AUTO=validate`: 28 de 28 comprobaciones.
 - API con MySQL 8.0.46 temporal: 28 de 28 comprobaciones.
-- Navegador (Edge automatizado): 22 de 22 comprobaciones.
+- Navegador (Edge automatizado): 27 de 27 comprobaciones, incluidas las ventanas flotantes de edición y eliminación.
 - SQL: importado dos veces sin duplicar; esquema aceptado por Hibernate con `JPA_DDL_AUTO=validate`; contraseña almacenada con prefijo `$2a$` y 60 caracteres.
 
 ### Sin verificar

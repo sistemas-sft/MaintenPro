@@ -1,0 +1,101 @@
+<form #formulario="ngForm" (ngSubmit)="enviar.emit()">
+
+  <div class="form-grid">
+
+    <div class="field">
+      <label [for]="prefijo + 'equipo'">Nombre del equipo *</label>
+      <input
+        [id]="prefijo + 'equipo'"
+        name="equipo"
+        [(ngModel)]="modelo.equipo"
+        required
+        minlength="2"
+        maxlength="100"
+        #equipo="ngModel"
+        placeholder="Ej. Compresor industrial" />
+      <small class="validation" *ngIf="equipo.invalid && equipo.touched">
+        Ingresa el nombre del equipo (mínimo 2 caracteres).
+      </small>
+    </div>
+
+    <div class="field">
+      <label [for]="prefijo + 'tipo'">Tipo de mantenimiento *</label>
+      <select
+        [id]="prefijo + 'tipo'"
+        name="tipoMantenimiento"
+        [(ngModel)]="modelo.tipoMantenimiento"
+        required>
+        <option value="Preventivo">Preventivo</option>
+        <option value="Correctivo">Correctivo</option>
+        <option value="Predictivo">Predictivo</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label [for]="prefijo + 'fecha'">Fecha *</label>
+      <input
+        [id]="prefijo + 'fecha'"
+        type="date"
+        name="fecha"
+        [(ngModel)]="modelo.fecha"
+        required />
+    </div>
+
+    <div class="field">
+      <label [for]="prefijo + 'responsable'">Responsable *</label>
+      <input
+        [id]="prefijo + 'responsable'"
+        name="responsable"
+        [(ngModel)]="modelo.responsable"
+        required
+        minlength="3"
+        maxlength="100"
+        #responsable="ngModel"
+        placeholder="Nombre del responsable" />
+      <small class="validation" *ngIf="responsable.invalid && responsable.touched">
+        Ingresa el responsable (mínimo 3 caracteres).
+      </small>
+    </div>
+
+    <div class="field">
+      <label [for]="prefijo + 'estado'">Estado *</label>
+      <select
+        [id]="prefijo + 'estado'"
+        name="estado"
+        [(ngModel)]="modelo.estado"
+        required>
+        <option value="Pendiente">Pendiente</option>
+        <option value="En proceso">En proceso</option>
+        <option value="Completado">Completado</option>
+      </select>
+    </div>
+
+    <div class="field full-width">
+      <label [for]="prefijo + 'descripcion'">Descripción *</label>
+      <textarea
+        [id]="prefijo + 'descripcion'"
+        name="descripcion"
+        [(ngModel)]="modelo.descripcion"
+        required
+        minlength="5"
+        maxlength="1000"
+        rows="3"
+        #descripcion="ngModel"
+        placeholder="Describe el trabajo que se debe realizar..."></textarea>
+      <small class="validation" *ngIf="descripcion.invalid && descripcion.touched">
+        Describe el trabajo (mínimo 5 caracteres).
+      </small>
+    </div>
+
+  </div>
+
+  <div class="form-actions">
+    <button class="btn-secondary" type="button" [disabled]="guardando" (click)="secundario.emit()">
+      {{ textoSecundario }}
+    </button>
+    <button class="btn-primary" type="submit" [disabled]="formulario.invalid || guardando">
+      {{ guardando ? 'Guardando...' : textoEnvio }}
+    </button>
+  </div>
+
+</form>

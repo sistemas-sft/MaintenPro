@@ -1,19 +1,12 @@
 
-import { Component, OnInit, ChangeDetectorRef, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectorRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule, NgForm } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { apiEndpoint } from '../../core/services/api-config';
-
-interface Mantenimiento {
-  id?: number;
-  equipo: string;
-  tipoMantenimiento: string;
-  descripcion: string;
-  fecha: string;
-  responsable: string;
-  estado: string;
-}
+import { FormularioMantenimiento } from './formulario-mantenimiento';
+import { Mantenimiento } from './mantenimiento.model';
+import { VentanaModal } from './ventana-modal';
 
 interface RespuestaPaginada {
   content: Mantenimiento[];
@@ -30,13 +23,14 @@ interface RespuestaPaginada {
 @Component({
   selector: 'app-mantenimientos',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, FormularioMantenimiento, VentanaModal],
   templateUrl: './mantenimientos.html',
   styleUrl: './mantenimientos.css'
 })
-export class Mantenimientos implements OnInit {
+export class Mantenimientos implements OnInit, OnDestroy {
 
-  @ViewChild('formMantenimiento') private formRef?: NgForm;
+  @ViewChild('formNuevo') private formNuevo?: FormularioMantenimiento;
+  private temporizadorAviso?: ReturnType<typeof setTimeout>;
 
   private readonly apiUrl = apiEndpoint('mantenimientos');
 
@@ -47,7 +41,16 @@ export class Mantenimientos implements OnInit {
   errorListado = '';
   mensaje = '';
   error = '';
-  modoEdicion = false;
+
+  // Ventana flotante de edición
+  edicion: Mantenimiento | null = null;
+  guardandoEdicion = false;
+  errorEdicion = '';
+
+  // Ventana flotante de eliminación
+  porEliminar: Mantenimiento | null = null;
+  eliminando = false;
+  errorEliminacion = '';
 
   // Configuración de paginación
   paginaActual = 0;
@@ -145,34 +148,19 @@ export class Mantenimientos implements OnInit {
     return respuesta.error?.mensaje || porDefecto;
   }
 
-  guardarMantenimiento(): void {
+  registrarMantenimiento(): void {
     if (this.guardando) {
       return;
     }
 
     this.guardando = true;
-    this.mensaje = '';
     this.error = '';
 
-    const solicitud =
-      this.modoEdicion && this.formulario.id
-        ? this.http.put<Mantenimiento>(
-            `${this.apiUrl}/${this.formulario.id}`,
-            this.formulario
-          )
-        : this.http.post<Mantenimiento>(
-            this.apiUrl,
-            this.formulario
-          );
-
-    solicitud.subscribe({
+    this.http.post<Mantenimiento>(this.apiUrl, this.formulario).subscribe({
       next: () => {
         this.guardando = false;
-        this.mensaje = this.modoEdicion
-          ? 'Mantenimiento actualizado correctamente.'
-          : 'Mantenimiento registrado correctamente.';
-
-        this.cancelarEdicion();
+        this.limpiarFormulario();
+        this.avisar('Mantenimiento registrado correctamente.');
 
         // Volver a la primera página para visualizar
         // el registro más reciente.
@@ -188,65 +176,108 @@ export class Mantenimientos implements OnInit {
     });
   }
 
-  editarMantenimiento(mantenimiento: Mantenimiento): void {
-    this.formulario = { ...mantenimiento };
-    this.modoEdicion = true;
-    this.mensaje = '';
+  limpiarFormulario(): void {
+    this.formulario = this.nuevoMantenimiento();
     this.error = '';
-    document.getElementById('mantenimientos')?.scrollIntoView?.({ behavior: 'smooth' });
+    this.formNuevo?.reiniciar();
+  }
+
+  editarMantenimiento(mantenimiento: Mantenimiento): void {
+    // Se edita una copia: la tabla no cambia hasta guardar.
+    this.edicion = { ...mantenimiento };
+    this.errorEdicion = '';
+    this.cerrarAviso();
+  }
+
+  cancelarEdicion(): void {
+    this.edicion = null;
+    this.errorEdicion = '';
+  }
+
+  guardarEdicion(): void {
+    if (this.guardandoEdicion || !this.edicion?.id) {
+      return;
+    }
+
+    this.guardandoEdicion = true;
+    this.errorEdicion = '';
+
+    this.http.put<Mantenimiento>(`${this.apiUrl}/${this.edicion.id}`, this.edicion).subscribe({
+      next: () => {
+        this.guardandoEdicion = false;
+        this.cancelarEdicion();
+        this.avisar('Mantenimiento actualizado correctamente.');
+        // Se mantiene la página actual.
+        this.listarMantenimientos();
+      },
+      error: (respuesta) => {
+        this.guardandoEdicion = false;
+        this.errorEdicion = this.mensajeError(
+          respuesta, 'No se pudo guardar el mantenimiento.');
+        this.cdr.markForCheck();
+      }
+    });
   }
 
   eliminarMantenimiento(mantenimiento: Mantenimiento): void {
-    if (!mantenimiento.id) {
-      this.error = 'No se encontró el ID del mantenimiento.';
+    this.porEliminar = mantenimiento;
+    this.errorEliminacion = '';
+    this.cerrarAviso();
+  }
+
+  cancelarEliminacion(): void {
+    this.porEliminar = null;
+    this.errorEliminacion = '';
+  }
+
+  confirmarEliminacion(): void {
+    const id = this.porEliminar?.id;
+    if (this.eliminando || !id) {
       return;
     }
 
-    if (!confirm(
-      `¿Deseas eliminar el mantenimiento del equipo ${mantenimiento.equipo}?`
-    )) {
-      return;
-    }
+    this.eliminando = true;
+    this.errorEliminacion = '';
 
-    this.mensaje = '';
-    this.error = '';
-
-    this.http.delete<void>(
-      `${this.apiUrl}/${mantenimiento.id}`
-    ).subscribe({
+    this.http.delete<void>(`${this.apiUrl}/${id}`).subscribe({
       next: () => {
-        this.mensaje = 'Mantenimiento eliminado correctamente.';
+        this.eliminando = false;
+        this.cancelarEliminacion();
+        this.avisar('Mantenimiento eliminado correctamente.');
 
         // Si se elimina el último registro de una página,
         // retroceder para evitar mostrar una página vacía.
-        if (
-          this.mantenimientos.length === 1 &&
-          this.paginaActual > 0
-        ) {
+        if (this.mantenimientos.length === 1 && this.paginaActual > 0) {
           this.paginaActual--;
-        }
-
-        // Si se estaba editando el registro eliminado, limpiar el formulario.
-        if (this.formulario.id === mantenimiento.id) {
-          this.cancelarEdicion();
         }
 
         this.listarMantenimientos();
       },
       error: (respuesta) => {
-        this.error = this.mensajeError(
+        this.eliminando = false;
+        this.errorEliminacion = this.mensajeError(
           respuesta, 'No se pudo eliminar el mantenimiento.');
         this.cdr.markForCheck();
       }
     });
   }
 
-  cancelarEdicion(): void {
-    this.formulario = this.nuevoMantenimiento();
-    this.modoEdicion = false;
-    // El formulario vacío no debe mostrar errores de la captura anterior.
-    this.formRef?.form.markAsUntouched();
-    this.formRef?.form.markAsPristine();
+  private avisar(texto: string): void {
+    this.cerrarAviso();
+    this.mensaje = texto;
+    this.temporizadorAviso = setTimeout(() => {
+      this.mensaje = '';
+      this.cdr.markForCheck();
+    }, 5000);
+  }
+
+  cerrarAviso(): void {
+    clearTimeout(this.temporizadorAviso);
+    this.mensaje = '';
+  }
+
+  ngOnDestroy(): void {
+    clearTimeout(this.temporizadorAviso);
   }
 
   get pendientes(): number {

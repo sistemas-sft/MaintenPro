@@ -21,8 +21,8 @@ Estado: se puede evaluar en la **nube** o en **local**. El sistema está **despl
 | 6 | Cambiar **Mostrar** a 10 | Página 1 de 2 |
 | 7 | Escribir datos demasiado cortos | Mensajes de validación; botón deshabilitado |
 | 8 | Registrar un mantenimiento válido | Mensaje de éxito; aparece primero; total 13 |
-| 9 | **Editar**, cambiar estado, guardar | Mensaje de actualización y cambio visible |
-| 10 | **Eliminar** y aceptar | Mensaje de eliminación; total 12 |
+| 9 | **Editar** (abre una ventana flotante), cambiar estado, guardar | Mensaje de actualización y cambio visible |
+| 10 | **Eliminar** y confirmar con «Sí, eliminar» | Mensaje de eliminación; total 12 |
 | 11 | **Cerrar sesión** | Vuelve al login |
 | 12 | Escribir `/mantenimientos` en la barra | Redirige al login |
 | 13 | Iniciar sesión, detener el backend y pulsar **Actualizar** | «No se pudo conectar con el servidor.» |
@@ -58,7 +58,7 @@ Se espera el prefijo `$2a$` (BCrypt) y longitud 60.
 
 ## E. Pruebas automatizadas
 
-`.\mvnw.cmd test` en `backend` (35 pruebas) y `npm.cmd test -- --watch=false` en `frontend` (8 pruebas). Resultados obtenidos el 3 de diciembre de 2026: todas satisfactorias.
+`.\mvnw.cmd test` en `backend` (35 pruebas) y `npm.cmd test -- --watch=false` en `frontend` (10 pruebas). Resultados obtenidos el 3 de diciembre de 2026: todas satisfactorias.
 
 ## F. Evidencias
 

@@ -72,6 +72,7 @@ Resultado en el despliegue actual (3 de diciembre de 2026):
 - [x] CORS admite el origen del frontend y rechaza otro origen (403).
 - [x] El login desde el frontend publicado funciona y la consola no muestra errores.
 - [x] Registrar, editar y paginar.
+- [x] Ventanas flotantes de edición y de confirmación abiertas y canceladas en la versión publicada.
 - [ ] Eliminar en la nube.
 - [x] Recargar `/mantenimientos` no produce 404.
 - [x] URL y capturas añadidas al README y al informe.

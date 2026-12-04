@@ -223,12 +223,14 @@ add('<h2 class="break">8. Evidencias de desarrollo</h2>'
     + "<p><strong>Backend</strong> (<code>mvnw.cmd test</code>):</p>" + console("resultado-pruebas-backend.txt")
     + "<p><strong>Frontend</strong> (<code>npm.cmd test -- --watch=false</code>):</p>" + console("resultado-pruebas-frontend.txt")
     + f"<p>Flujo automatizado en navegador: {checks_ok} de {len(flow['checks'])} comprobaciones satisfactorias. Los builds de producción de ambos proyectos finalizaron correctamente.</p>"
-    + "<h3>8.10 Sistema desplegado</h3><p>Capturas del sistema publicado (Vercel, Render y Aiven), tomadas el 3 de diciembre de 2026 en un navegador, con la versión anterior a las ventanas flotantes.</p>"
+    + "<h3>8.10 Sistema desplegado</h3><p>Capturas del sistema publicado (Vercel, Render y Aiven), tomadas el 3 de diciembre de 2026 en un navegador. Las confirmaciones de registro y edición corresponden a la versión anterior a las ventanas flotantes.</p>"
     + fig("19-frontend-publicado", "Pantalla de acceso publicada en https://mainten-pro.vercel.app.")
     + fig("20-nube-panel", "Panel principal con la sesión de demostración.")
     + fig("21-nube-mantenimientos", "Módulo de mantenimientos con datos de la base en la nube.")
-    + fig("22-nube-registro", "Registro confirmado en la nube.")
-    + fig("23-nube-edicion", "Edición confirmada en la nube.")
+    + fig("22-nube-registro", "Registro confirmado en la nube (versión anterior).")
+    + fig("23-nube-edicion", "Edición confirmada en la nube (versión anterior).")
+    + fig("26-nube-ventana-edicion", "Ventana flotante de edición en la nube.")
+    + fig("27-nube-ventana-eliminacion", "Ventana de confirmación de eliminación en la nube (se canceló).")
     + fig("24-nube-paginacion", "Página 2 del listado en la nube.")
     + fig("25-nube-swagger", "Swagger UI del backend publicado."))
 

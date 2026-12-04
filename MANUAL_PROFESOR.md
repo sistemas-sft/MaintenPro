@@ -1,6 +1,6 @@
 # Manual del profesor – MaintenPro (Grupo 03)
 
-Estado: la evaluación completa se hace en **local**. El **frontend** está publicado en https://mainten-pro.vercel.app (Vercel, plan Hobby). El **backend y la base de datos no están desplegados**, por lo que el inicio de sesión en la página publicada no funciona para el público.
+Estado: se puede evaluar en la **nube** o en **local**. El sistema está **desplegado**: frontend en https://mainten-pro.vercel.app (Vercel, plan Hobby), backend en https://maintenpro-backend.onrender.com (Render, plan gratuito) y base de datos MySQL en Aiven (periodo de prueba de la plataforma, sin tarjeta). El plan gratuito de Render se suspende por inactividad: la primera petición puede tardar 50 segundos o más. Ingrese con `prueba4@maintenpro.com`; la contraseña se entrega en privado. Swagger: https://maintenpro-backend.onrender.com/swagger-ui/index.html
 
 ## A. Puesta en marcha (resumen)
 

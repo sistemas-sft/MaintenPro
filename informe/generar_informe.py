@@ -27,6 +27,8 @@ def fig(name, caption, css=""):
     global figure_no
     figure_no += 1
     path = SHOTS / f"{name}.png"
+    if not path.exists():
+        path = SHOTS / f"{name}.jpg"
     assert path.exists(), path
     return (f'<figure class="{css}"><div class="frame"><img src="{path.as_uri()}"></div>'
             f"<figcaption>Figura {figure_no}. {caption}</figcaption></figure>")
@@ -173,14 +175,14 @@ add("""<h2>6. Desarrollo realizado</h2>
 
 add("""<h2>7. Despliegue</h2>
 <h3>7.1 Estado real del despliegue</h3>
-<p class="warn"><strong>Despliegue parcial.</strong> El frontend está publicado en https://mainten-pro.vercel.app (Vercel, plan Hobby). El backend y la base de datos no están desplegados, por lo que el inicio de sesión no funciona desde la página publicada. Código fuente: https://github.com/sistemas-sft/MaintenPro</p>
+<p><strong>Sistema desplegado.</strong> Frontend: https://mainten-pro.vercel.app (Vercel, plan Hobby). Backend: https://maintenpro-backend.onrender.com (Render con Docker, plan gratuito, se suspende por inactividad). Base de datos: MySQL administrado en Aiven (periodo de prueba de la plataforma). Código fuente: https://github.com/sistemas-sft/MaintenPro</p>
 <h3>7.2 Entorno utilizado</h3>
 <p>Windows 11, JDK 25 (Temurin), Node.js 24 y MySQL 8.0.46. Para las pruebas de extremo a extremo se inició una instancia MySQL temporal y aislada, cargada con el script de instalación; la base de datos habitual del equipo no se modificó.</p>
-<h3>7.3 Configuración propuesta</h3>""" + table(["Componente", "Servicio propuesto", "Archivo preparado"], [
-    ["Frontend", "Vercel (alternativa: Netlify)", "vercel.json, netlify.toml"],
+<h3>7.3 Configuración utilizada</h3>""" + table(["Componente", "Servicio", "Archivo utilizado"], [
+    ["Frontend", "Vercel", "vercel.json"],
     ["Backend", "Render con Docker", "Dockerfile, render.yaml"],
-    ["Base de datos", "MySQL administrado (p. ej., Aiven)", "T3_BD_GRUPO_03.sql"]]) +
-    "<p>La imagen Docker del backend se construyó y ejecutó en local contra una base MySQL temporal (28 de 28 comprobaciones HTTP). En Vercel se comprobó la publicación del frontend; la configuración de Render y de la base administrada no se ha probado.</p>"
+    ["Base de datos", "MySQL en Aiven con TLS", "T3_BD_GRUPO_03.sql"]]) +
+    "<p>La imagen Docker del backend se construyó y ejecutó en local contra una base MySQL temporal (28 de 28 comprobaciones HTTP). En la nube se comprobaron la documentación OpenAPI, el rechazo sin token (401), CORS, el inicio de sesión, el listado, el registro, la edición y la paginación.</p>"
     "<h3>7.4 Variables de entorno</h3>" + table(["Variable", "Propósito"], [
         ["DB_URL, DB_USERNAME, DB_PASSWORD", "Conexión a MySQL"], ["APP_JWT_SECRET", "Clave de firma del token"],
         ["APP_JWT_EXPIRATION", "Vigencia del token en milisegundos"], ["CORS_ALLOWED_ORIGINS", "Orígenes autorizados"],
@@ -218,8 +220,14 @@ add('<h2 class="break">8. Evidencias de desarrollo</h2>'
     + "<p><strong>Backend</strong> (<code>mvnw.cmd test</code>):</p>" + console("resultado-pruebas-backend.txt")
     + "<p><strong>Frontend</strong> (<code>npm.cmd test -- --watch=false</code>):</p>" + console("resultado-pruebas-frontend.txt")
     + f"<p>Flujo automatizado en navegador: {checks_ok} de {len(flow['checks'])} comprobaciones satisfactorias. Los builds de producción de ambos proyectos finalizaron correctamente.</p>"
-    + "<h3>8.10 Frontend desplegado</h3>" + fig("19-frontend-publicado", "Pantalla de acceso publicada en https://mainten-pro.vercel.app.")
-    + "<p class='warn'>Sin evidencia del sistema completo en la nube: el backend y la base de datos aún no se han desplegado.</p>")
+    + "<h3>8.10 Sistema desplegado</h3><p>Capturas del sistema publicado (Vercel, Render y Aiven), tomadas el 3 de diciembre de 2026 en un navegador.</p>"
+    + fig("19-frontend-publicado", "Pantalla de acceso publicada en https://mainten-pro.vercel.app.")
+    + fig("20-nube-panel", "Panel principal con la sesión de demostración.")
+    + fig("21-nube-mantenimientos", "Módulo de mantenimientos con datos de la base en la nube.")
+    + fig("22-nube-registro", "Registro confirmado en la nube.")
+    + fig("23-nube-edicion", "Edición confirmada en la nube.")
+    + fig("24-nube-paginacion", "Página 2 del listado en la nube.")
+    + fig("25-nube-swagger", "Swagger UI del backend publicado."))
 
 add("""<h2>9. Conclusiones</h2><ol>
 <li>La separación entre Angular y Spring Boot mediante una API REST permitió integrar, probar y configurar cada parte de manera independiente.</li>
@@ -229,7 +237,7 @@ add("""<h2>9. Conclusiones</h2><ol>
 <li>Las pruebas en ejecución real revelaron defectos que las pruebas previas no detectaban, como la interfaz detenida tras un error y códigos HTTP incorrectos; probar el flujo completo es indispensable.</li>
 <li>Externalizar credenciales, URL y orígenes CORS en la configuración evita exponer secretos y prepara la aplicación para el despliegue.</li>
 <li>Desde lo académico, el proyecto integra contenidos de servicios web, seguridad, persistencia y aplicaciones distribuidas en una solución relacionada con la modernización de procesos del ODS 9.</li>
-<li>Quedan como trabajo pendiente o futuro el despliegue del backend y la base de datos, el formulario de registro, estadísticas globales y la relación entre usuarios y mantenimientos.</li></ol>
+<li>Quedan como trabajo futuro el formulario de registro, estadísticas globales y la relación entre usuarios y mantenimientos.</li></ol>
 
 <h2>10. Referencias</h2><div class="refs">
 <p>Angular. (s. f.). <em>What is Angular?</em> Google. https://angular.dev/overview</p>

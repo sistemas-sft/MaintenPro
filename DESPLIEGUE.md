@@ -1,8 +1,8 @@
 # Despliegue de MaintenPro
 
-**Estado real al 3 de diciembre de 2026: despliegue parcial.** El **frontend** está publicado en https://mainten-pro.vercel.app (Vercel, plan Hobby). El **backend y la base de datos no están desplegados**, por lo que el inicio de sesión en la página publicada no funciona para el público.
+**Estado real al 3 de diciembre de 2026: desplegado.** El sistema está **desplegado**: frontend en https://mainten-pro.vercel.app (Vercel, plan Hobby), backend en https://maintenpro-backend.onrender.com (Render, plan gratuito) y base de datos MySQL en Aiven (periodo de prueba de la plataforma, sin tarjeta). El plan gratuito de Render se suspende por inactividad: la primera petición puede tardar 50 segundos o más. Swagger: https://maintenpro-backend.onrender.com/swagger-ui/index.html
 
-El proyecto de Vercel es `mainten-pro`, conectado a la rama `main` del repositorio público. `API_URL` apunta provisionalmente a `http://localhost:8080/api`; debe cambiarse por la dirección del backend y volver a desplegar.
+El proyecto de Vercel es `mainten-pro`, conectado a la rama `main` del repositorio público, con `API_URL=https://maintenpro-backend.onrender.com/api`. El servicio de Render es `maintenpro-backend`, creado desde `render.yaml`. Aiven muestra un periodo de prueba de 30 días: revise su vigencia antes de la sustentación.
 
 ## 1. Alternativas evaluadas
 
@@ -65,11 +65,15 @@ powershell -ExecutionPolicy Bypass -File .\scripts\crear-usuario-demo.ps1 -ApiUr
 
 ## 8. Verificación de conectividad
 
-- [ ] `https://SU-BACKEND/v3/api-docs` responde 200.
-- [ ] `https://SU-BACKEND/api/mantenimientos` sin token responde 401.
-- [ ] El login desde el frontend publicado funciona y la consola no muestra errores CORS.
-- [ ] Registrar, editar, eliminar y paginar.
-- [ ] Recargar `https://SU-FRONTEND/mantenimientos` no produce 404.
-- [ ] Añadir la URL real y las capturas al README e informe.
+Resultado en el despliegue actual (3 de diciembre de 2026):
+
+- [x] `/v3/api-docs` responde 200.
+- [x] `/api/mantenimientos` sin token responde 401.
+- [x] CORS admite el origen del frontend y rechaza otro origen (403).
+- [x] El login desde el frontend publicado funciona y la consola no muestra errores.
+- [x] Registrar, editar y paginar.
+- [ ] Eliminar en la nube.
+- [x] Recargar `/mantenimientos` no produce 404.
+- [x] URL y capturas añadidas al README y al informe.
 
 Antes de la sustentación abra el sistema unos minutos antes, por la posible suspensión del plan gratuito.

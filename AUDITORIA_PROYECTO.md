@@ -90,7 +90,7 @@ Las secciones 1 a 6 describen el estado **antes** de esta revisión.
 | 9. Códigos de respuesta en Swagger | Documentados; prueba nueva |
 | 10. Nivel de registro del filtro JWT | `DEBUG` y `WARN` |
 | 11. Repositorio Git | Repositorio público en GitHub (`sistemas-sft/MaintenPro`); el historial empieza el 3 de diciembre. Ver `RECOMENDACION_GIT.md` |
-| 12. Despliegue | **Parcial**: frontend en https://mainten-pro.vercel.app; backend y base de datos pendientes |
+| 12. Despliegue | Desplegado: frontend en https://mainten-pro.vercel.app, backend en https://maintenpro-backend.onrender.com y MySQL en Aiven. Verificados acceso, listado, registro, edición, paginación y Swagger; eliminación en la nube sin verificar |
 | 13. SQL y acentos | Corregido; 12 registros y restricciones `CHECK` |
 | 14. Cuenta de demostración | Script `scripts/crear-usuario-demo.ps1`; el SQL no contiene contraseña ni hash |
 | 15. Informe PDF | Regenerado con 18 capturas reales |

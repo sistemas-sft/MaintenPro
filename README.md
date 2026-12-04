@@ -174,7 +174,7 @@ Las pruebas del backend usan H2 en memoria y no tocan MySQL.
 
 ## 11. Despliegue
 
-El **frontend** está publicado en https://mainten-pro.vercel.app (Vercel, plan Hobby). El **backend y la base de datos no están desplegados**, por lo que el inicio de sesión en la página publicada no funciona para el público. Repositorio: https://github.com/sistemas-sft/MaintenPro. Pasos pendientes en [DESPLIEGUE.md](DESPLIEGUE.md).
+El sistema está **desplegado**: frontend en https://mainten-pro.vercel.app (Vercel, plan Hobby), backend en https://maintenpro-backend.onrender.com (Render, plan gratuito) y base de datos MySQL en Aiven (periodo de prueba de la plataforma, sin tarjeta). El plan gratuito de Render se suspende por inactividad: la primera petición puede tardar 50 segundos o más. Swagger: https://maintenpro-backend.onrender.com/swagger-ui/index.html. Repositorio: https://github.com/sistemas-sft/MaintenPro. Detalles en [DESPLIEGUE.md](DESPLIEGUE.md).
 
 ## 12. Solución de problemas
 
